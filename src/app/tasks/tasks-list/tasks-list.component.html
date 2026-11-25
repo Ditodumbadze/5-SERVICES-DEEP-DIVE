@@ -1,0 +1,19 @@
+<header>
+  <h2>ჩემი დავალებები</h2>
+  <p>
+    <select (change)="onChangeTasksFilter(filter.value)" #filter>
+      <option value="all">ყველა</option>
+      <option value="open">გახსნილი</option>
+      <option value="in-progress">მიმდინარე</option>
+      <option value="done">დასრულებული</option>
+    </select>
+  </p>
+</header>
+
+<ul>
+  @for (task of tasks; track task) {
+    <li>
+      <app-task-item [task]="task" />
+    </li>
+  }
+</ul>

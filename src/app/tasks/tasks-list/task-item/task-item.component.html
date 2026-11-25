@@ -1,0 +1,29 @@
+<article
+  [class]="{
+    'status-open': task().status === 'OPEN',
+    'status-in-progress': task().status === 'IN_PROGRESS',
+    'status-done': task().status === 'DONE'
+  }"
+>
+  <header>
+    <div>
+      <span class="status-dot" aria-hidden="true"></span>
+      <h3>{{ task().title }}</h3>
+    </div>
+    <p class="status-badge">{{ taskStatus() }}</p>
+  </header>
+  <p class="description">{{ task().description }}</p>
+  <form (ngSubmit)="onChangeTaskStatus(task().id, status.value)">
+    <label for="status-{{ task().id }}">სტატუსი</label>
+    <select id="status-{{ task().id }}" #status>
+      <option value="open" [selected]="task().status === 'OPEN'">გახსნილი</option>
+      <option value="in-progress" [selected]="task().status === 'IN_PROGRESS'">
+        მიმდინარე
+      </option>
+      <option value="done" [selected]="task().status === 'DONE'">
+        დასრულებული
+      </option>
+    </select>
+    <button type="submit">განახლება</button>
+  </form>
+</article>
