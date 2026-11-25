@@ -1,59 +1,49 @@
-# SERVICESDEEPDIVE
+# დავალებების მართვის აპლიკაცია
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 22.2.6.
+Angular-ით შექმნილი ერთგვერდიანი ვებაპლიკაცია დავალებების სამართავად. მომხმარებელს შეუძლია ახალი დავალების დამატება, მისი სტატუსის შეცვლა და სიის გაფილტვრა. პროექტი აჩვენებს Angular-ის კომპონენტებზე დაფუძნებულ არქიტექტურას, საერთო სერვისით მდგომარეობის მართვასა და Signals-ის გამოყენებას.
 
-## Development server
+## შესაძლებლობები
 
-To start a local development server, run:
+- დავალების დამატება სათაურითა და აღწერით
+- დავალების სტატუსის შეცვლა:
+  - გახსნილი (`OPEN`)
+  - მიმდინარე (`IN_PROGRESS`)
+  - დასრულებული (`DONE`)
+- დავალებების გაფილტვრა სტატუსის მიხედვით
+- ახალი დავალების დამატების შემდეგ ფორმის გასუფთავება
+- მუქი, რესპონსიული ინტერფეისი
 
-```bash
-ng serve
-```
+## გამოყენებული ტექნოლოგიები
 
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
+- Angular 22
+- TypeScript
+- Angular Signals — აპლიკაციის მდგომარეობისა და გამოთვლადი მონაცემების სამართავად
+- Angular Dependency Injection — კომპონენტებს შორის სერვისის გასაზიარებლად
+- HTML და CSS
+- Vitest — ტესტების გასაშვებად
 
-## Code scaffolding
+## არქიტექტურა
 
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
+აპლიკაცია დაყოფილია დამოუკიდებელ კომპონენტებად. `NewTaskComponent` ახალი დავალების ფორმას მართავს, `TasksListComponent` კი დავალებების სიასა და სტატუსის ფილტრს. `TaskItemComponent` ცალკეული დავალების ჩვენებასა და მისი სტატუსის შეცვლაზეა პასუხისმგებელი.
 
-```bash
-ng generate component component-name
-```
+`TasksService` ცენტრალიზებულად მართავს დავალებების მონაცემებს. დავალებების სია Signal-ში ინახება, ხოლო `computed()` არჩეული ფილტრის მიხედვით შესაბამის შედეგს ითვლის. ახალი დავალების დამატებისა და სტატუსის განახლებისას Angular ინტერფეისს ავტომატურად აახლებს.
 
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
+ამ ეტაპზე მონაცემები მხოლოდ აპლიკაციის მეხსიერებაში ინახება. გვერდის განახლებისას ისინი იკარგება; backend-თან ან მუდმივ საცავთან კავშირი პროექტში ჯერ არ არის დამატებული.
 
-```bash
-ng generate --help
-```
+## პროექტის სტრუქტურა 
+src/
+└── app/
+    └── tasks/
+        ├── new-task/       # ახალი დავალების ფორმა
+        ├── tasks-list/     # დავალებების სია და ფილტრი
+        │   └── task-item/  # ცალკეული დავალების ჩვენება და მართვა
+        ├── task.model.ts   # დავალებისა და სტატუსის ტიპები
+        └── tasks.service.ts# დავალებების საერთო მდგომარეობა და ოპერაციები
 
-## Building
+## შესაძლო გაუმჯობესებები
+დავალებების შენახვა backend-ზე ან ბრაუზერის საცავში
+ფორმის ვალიდაციის დამატება
+დავალებების რედაქტირებისა და წაშლის შესაძლებლობა
+სერვისისა და კომპონენტებისთვის ტესტების დამატება
+ID-ების უფრო საიმედო გენერაცია
 
-To build the project run:
-
-```bash
-ng build
-```
-
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
-
-## Running unit tests
-
-To execute unit tests with the [Vitest](https://vitest.dev/) test runner, use the following command:
-
-```bash
-ng test
-```
-
-## Running end-to-end tests
-
-For end-to-end (e2e) testing, run:
-
-```bash
-ng e2e
-```
-
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
-
-## Additional Resources
-
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
